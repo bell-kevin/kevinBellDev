@@ -103,7 +103,7 @@ data, because the Vite dev server doesn't run Netlify Functions. Use
 `netlify dev` from the Netlify CLI to run the functions and a local Blobs store
 together. `npm run typecheck` checks the functions as well as the site.
 Run `npm test` for traffic classification, return detection, request collection,
-and tracker storage/opt-out regressions; it uses Node's built-in test runner.
+human visit emails, and tracker storage/opt-out regressions; it uses Node's built-in test runner.
 
 ### Understanding traffic and return visits
 
@@ -145,6 +145,43 @@ dashboard's existing owner sign-in. Privacy and owner opt-outs still apply.
 References: [WebDriver's automation signal](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/webdriver),
 [fetch destinations](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Dest),
 and [verifying a crawler's operator](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests).
+
+### Email for likely human visits
+
+`netlify/functions/human-alerts.ts` runs every five minutes and emails you
+about each visit that is likely a person, with that visit's stats: time,
+approximate place and IP address, browser and device, referrer and campaign
+tags, pages, links clicked, time visible, scroll depth, return status, and the
+captured request headers. A visit is sent once it has been quiet for 10
+minutes, so the email has the whole visit, and each visit is sent only once.
+
+A visit counts as likely human when all of these hold (see `humanEvidence` in
+`src/stats/signals.ts`): no automation signal of either strength, the page's
+JavaScript ran, the browser reported `navigator.webdriver = false`, the page
+was visible for at least 10 seconds, someone clicked a link or scrolled at
+least half way down, and the browser reported its language and screen size.
+Like the dashboard's labels, this is an explainable rule rather than proof.
+
+Email goes through [Resend](https://resend.com). To turn it on, add these
+environment variables to the Netlify project that runs the functions, then
+redeploy:
+
+- `RESEND_API_KEY` (mark it as secret): an API key from Resend.
+- `VISIT_ALERT_TO`: the address to email.
+- `VISIT_ALERT_FROM` (optional): the sender. Without it, mail comes from
+  Resend's shared `onboarding@resend.dev`, which can only send to the email
+  address of your Resend account. To send to any address, verify a domain in
+  Resend and use a sender on it, such as `stats@kevinbell.dev`.
+- `VISIT_ALERT_TIME_ZONE` (optional): the time zone for times in the email,
+  `America/Denver` by default.
+- `VISIT_ALERT_QUIET_MINUTES` (optional): how long a visit must be quiet
+  before it is sent, 10 by default.
+
+Without `RESEND_API_KEY` and `VISIT_ALERT_TO` the function does nothing. The
+first run after they are set only records the time, so past visits are not
+emailed. What was sent is kept in a Netlify Blobs store named `visit-alerts`.
+At most 10 emails go out per run, and a failed send is tried again on the next
+run.
 
 ## Readability
 
