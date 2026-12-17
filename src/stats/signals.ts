@@ -92,3 +92,50 @@ export function visitInsights(visits: Visit[]): Map<string, VisitInsight> {
   }
   return insights;
 }
+
+export interface HumanEvidence {
+  likely: boolean;
+  /** What points to a person, or what was missing when `likely` is false. */
+  reasons: string[];
+}
+
+/** Minimums for a visit to count as likely human. */
+export const HUMAN_RULES = {
+  /** Time with the page visible. */
+  engagedMs: 10_000,
+  /** How far down the page, as a percentage, when no link was clicked. */
+  scroll: 50,
+} as const;
+
+/**
+ * A stricter rule than "no automation signal": the browser ran the tracker,
+ * said it is not under automation, kept the page visible for a while, and
+ * someone scrolled or clicked. Still not proof, since a careful bot can fake
+ * all of it, but it filters out crawlers, link previews, and bounces.
+ */
+export function humanEvidence(visit: Visit, traffic: TrafficSignal = classifyTraffic(visit)): HumanEvidence {
+  const missing: string[] = [];
+  const found: string[] = [];
+
+  if (traffic.kind !== 'unknown') missing.push(`${traffic.label}: ${traffic.reasons.join(' ')}`);
+  else found.push('No crawler, tool, headless, or automation signal was recorded.');
+
+  if (!visit.js) missing.push('Pixel request only, so the page never reported time, scrolling, or clicks.');
+  else found.push('The browser ran the page’s JavaScript.');
+
+  if (visit.automation?.webdriver === false) found.push('The browser reported navigator.webdriver = false.');
+  else if (visit.js) missing.push('The browser did not report navigator.webdriver = false.');
+
+  if (visit.engagedMs >= HUMAN_RULES.engagedMs) found.push(`The page was visible for ${Math.round(visit.engagedMs / 1000)} seconds.`);
+  else missing.push(`The page was visible for less than ${HUMAN_RULES.engagedMs / 1000} seconds.`);
+
+  const clicked = visit.clicks.length > 0;
+  const scrolled = visit.maxScroll >= HUMAN_RULES.scroll;
+  if (clicked) found.push(`Clicked ${visit.clicks.length === 1 ? 'a link' : `${visit.clicks.length} links`}.`);
+  if (scrolled) found.push(`Scrolled ${visit.maxScroll}% of the way down the page.`);
+  if (!clicked && !scrolled) missing.push(`No link clicked and no scrolling past ${HUMAN_RULES.scroll}% of the page.`);
+
+  if (visit.js && (!visit.language || !visit.screen)) missing.push('The browser did not report a language or screen size.');
+
+  return missing.length ? { likely: false, reasons: missing } : { likely: true, reasons: found };
+}
