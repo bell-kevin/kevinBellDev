@@ -1,0 +1,41 @@
+# Checks every pull request, Dependabot's included, before it can be merged.
+#
+# Netlify builds a deploy preview for each pull request, but only the build:
+# nothing ran lint, the type checks or the tests, and a failed preview was easy
+# to miss. That is how a Tailwind update that broke the build sat on main from
+# Oct 20 to Dec 17 without anyone seeing it. This runs every gate on the pull
+# request itself, so a change that breaks one of them shows a red check.
+name: CI
+
+on:
+  pull_request:
+  # Lets you run the checks on any branch from the Actions tab.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to a pull request makes the run for the previous push pointless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      # Fails on high or critical advisories only, so a low one doesn't block a
+      # merge but anything serious can't land unnoticed.
+      - run: npm audit --audit-level=high
