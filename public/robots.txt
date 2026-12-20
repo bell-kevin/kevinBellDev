@@ -1,0 +1,7 @@
+# kevinbell.dev
+User-agent: *
+Allow: /
+# The private statistics dashboard.
+Disallow: /stats/
+
+Sitemap: https://kevinbell.dev/sitemap.xml
