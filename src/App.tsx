@@ -75,10 +75,10 @@ export default function App() {
                 fetchPriority="high"
               />
               <div className="hero-copy">
-                <p className="eyebrow">Software Engineer <span aria-hidden="true">/</span> Utah</p>
+                <p className="eyebrow">Computer Scientist <span aria-hidden="true">/</span> Utah</p>
                 <h1 id="about-heading">Kevin Bell</h1>
                 <p className="intro">
-                  Software Engineer at the United States Department of Defense. M.S. Computer Science graduate with a Computational Data Science &amp; Machine Learning certification.
+                  Computer Scientist at the United States Department of Defense. M.S. Computer Science graduate with a Computational Data Science &amp; Machine Learning certification.
                 </p>
                 <p className="hero-description">
                   I care about free/libre open-source software, AI, and building useful things.
