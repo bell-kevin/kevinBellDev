@@ -94,7 +94,7 @@ function SignIn({ error }: { error: string | null }) {
       <div className="card sign-in-card">
         <span className="sign-in-icon"><Lock size={22} aria-hidden="true" /></span>
         <h1>Site statistics</h1>
-        <p>Visitor statistics for kevinbell.dev are private. Sign in with the GitHub account that owns the site.</p>
+        <p>Visitor statistics for bell-kevin.github.io and kevinbell.dev are private. Sign in with the GitHub account that owns the site.</p>
         {error && <p className="notice" role="alert">{SIGN_IN_ERRORS[error] ?? 'Sign-in failed. Please try again.'}</p>}
         <a className="button button-primary" href="/api/auth/login"><Github size={18} aria-hidden="true" /> Sign in with GitHub</a>
         <a className="back-link" href="/"><ArrowLeft size={15} aria-hidden="true" /> Back to kevinbell.dev</a>
@@ -245,8 +245,8 @@ function Dashboard({ data, demo, range, refreshing, onRange, onRefresh }: {
           Your own visits aren’t counted while you’re signed in, or ever from this browser. Visitors who send Global Privacy Control or Do Not Track aren’t counted. Locations are approximate, from each visitor’s IP address. Return visits use a stored browser ID when available; shared IP addresses do not identify a person. Missing or blocked requests and incomplete JavaScript updates can leave gaps in these statistics.
           {STATS_ORIGIN && location.origin === STATS_ORIGIN && (
             <>
-              {' '}To stop counting this browser on kevinbell.dev too,{' '}
-              <a className="text-button" href={`https://${REMOTE_HOSTS[0]}/?stats-owner=1`}>open kevinbell.dev from this link</a> once.
+              {' '}To stop counting this browser on {REMOTE_HOSTS[0]} too,{' '}
+              <a className="text-button" href={`https://${REMOTE_HOSTS[0]}/?stats-owner=1`}>open {REMOTE_HOSTS[0]} from this link</a> once.
             </>
           )}
         </p>

@@ -136,3 +136,12 @@ test('recording additional automation evidence does not bypass beacon origin val
   assert.equal(response.status, 403);
   assert.equal(app.records.size, 0);
 });
+
+test('the main website and kevinbell.dev report to the statistics project, other sites do not', () => {
+  const originOn = (hostname) => loadTypeScript('src/analytics/origin.ts', { globals: { location: { hostname } } }).statsOrigin();
+  for (const hostname of ['bell-kevin.github.io', 'kevinbell.dev', 'www.kevinbell.dev']) {
+    assert.equal(originOn(hostname), 'https://kevinbell-dev.netlify.app');
+  }
+  assert.equal(originOn('kevinbell-dev.netlify.app'), '');
+  assert.equal(originOn('someone-else.github.io'), '');
+});

@@ -1,6 +1,7 @@
 # Kevin Bell
 
-Personal website at https://kevinbell.dev/.
+Personal website at https://kevinbell.dev/, and the visitor statistics for it and for
+https://bell-kevin.github.io/.
 
 ## Development
 
@@ -72,6 +73,12 @@ kevinbell.dev/stats/ forwards to the dashboard there. When kevinbell.dev moves
 to that project, set `STATS_ORIGIN` in `src/analytics/origin.ts` to `''` and
 point the `<noscript>` image in `index.html` back at `/api/collect`.
 
+https://bell-kevin.github.io/ sends its visits to the same Netlify project, from
+its home page only. Its repository, `bell-kevin.github.io`, has a plain
+JavaScript copy of `src/analytics/tracker.ts` named `visits.js`; keep the two in
+step. The collector accepts visits only from the sites in `REMOTE_HOSTS` in
+`src/analytics/origin.ts`.
+
 The dashboard has the same Auto, Light, and Dark theme control as the main
 page; Auto follows the operating system. Browsers remember the choice per site,
 so while the dashboard runs on the Netlify project, a choice made on
@@ -93,7 +100,7 @@ Sign-in asks GitHub for nothing but the public profile. Sessions last 14 days;
 generating a new client secret and updating it in Netlify signs every session
 out. To let a different account in, change `OWNER_GITHUB_ID` in
 `netlify/lib/session.ts`. The dashboard's footnote has a link that stops
-counting your browser on kevinbell.dev, which the sign-in cookie on the
+counting your browser on bell-kevin.github.io, which the sign-in cookie on the
 Netlify project can't reach.
 
 ### Working on the dashboard
