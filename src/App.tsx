@@ -74,7 +74,7 @@ export default function App() {
                 fetchPriority="high"
               />
               <div className="hero-copy">
-                <p className="eyebrow">Computer Scientist <span aria-hidden="true">/</span> Utah</p>
+                <p className="eyebrow">Utah</p>
                 <h1 id="about-heading">Kevin Bell</h1>
                 <p className="intro">
                   M.S. Computer Science graduate with a Computational Data Science &amp; Machine Learning certification.
