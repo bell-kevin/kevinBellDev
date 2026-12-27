@@ -1,10 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { Github, Linkedin, Mail, ArrowDown, ArrowUpRight, Menu, X, GraduationCap, Code2, Cloud, Database, Cpu, Globe, Languages } from 'lucide-react';
+import { Github, Mail, ArrowDown, ArrowUpRight, Menu, X, GraduationCap, Code2, Cloud, Database, Cpu, Globe, Languages } from 'lucide-react';
 import ThemeControl from './ThemeControl';
 
 const NAV_LINKS = ['About', 'Skills', 'Contact'];
 const GITHUB_URL = 'https://github.com/bell-kevin';
-const LINKEDIN_URL = 'https://www.linkedin.com/in/kev-bell/';
 
 const SKILLS = [
   { label: 'Languages', icon: Code2, items: ['Go', 'TypeScript', 'Python', 'C', 'JavaScript'] },
@@ -75,7 +74,7 @@ export default function App() {
                 fetchPriority="high"
               />
               <div className="hero-copy">
-                <p className="eyebrow">Computer Scientist <span aria-hidden="true">/</span> Utah</p>
+                <p className="eyebrow">Utah</p>
                 <h1 id="about-heading">Kevin Bell</h1>
                 <p className="intro">
                   M.S. Computer Science graduate with a Computational Data Science &amp; Machine Learning certification.
@@ -86,10 +85,6 @@ export default function App() {
                 <div className="social-links">
                   <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="button button-secondary">
                     <Github size={18} aria-hidden="true" /> GitHub <ArrowUpRight size={15} aria-hidden="true" />
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                  <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="button button-secondary">
-                    <Linkedin size={18} aria-hidden="true" /> LinkedIn <ArrowUpRight size={15} aria-hidden="true" />
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                   <a href="#contact" className="button button-primary"><Mail size={18} aria-hidden="true" /> Get in touch</a>
@@ -154,12 +149,6 @@ export default function App() {
               <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="contact-link">
                 <Github size={22} aria-hidden="true" />
                 <span><strong>GitHub</strong><span>Code and projects</span></span>
-                <ArrowUpRight size={18} aria-hidden="true" />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="contact-link">
-                <Linkedin size={22} aria-hidden="true" />
-                <span><strong>LinkedIn</strong><span>Experience and volunteering</span></span>
                 <ArrowUpRight size={18} aria-hidden="true" />
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
