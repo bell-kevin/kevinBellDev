@@ -1,7 +1,7 @@
 # Kevin Bell
 
-Personal website at https://kevinbell.dev/, and the visitor statistics for it and for
-https://bell-kevin.github.io/.
+The visitor statistics for https://bell-kevin.github.io/, and the website that used to be
+at https://kevinbell.dev/. That address now forwards to https://bell-kevin.github.io/.
 
 ## Development
 
@@ -37,7 +37,7 @@ also remembered in local storage when the browser allows it.
 
 ## Visitor statistics
 
-A private dashboard at https://kevinbell.dev/stats/ shows visits in aggregate
+A private dashboard at https://kevinbell-dev.netlify.app/stats/ shows visits in aggregate
 and one by one: when, approximate location and network, browser, device,
 referring site, time with the page visible, how far down the page people
 scrolled, and which links they clicked. Only the GitHub account `bell-kevin`
@@ -65,36 +65,34 @@ How it fits together:
   `us-atlas` package. Visits located only to a state or the country get no
   county. The boundaries download only with the dashboard.
 
-Hosting, for now: kevinbell.dev is published from Bolt, whose Publish button
-uploads static files only, so the functions run on a separate Netlify project,
-`kevinbell-dev`, which deploys `main` from GitHub automatically. Pages on
-kevinbell.dev send visits to https://kevinbell-dev.netlify.app, and
-kevinbell.dev/stats/ forwards to the dashboard there. When kevinbell.dev moves
-to that project, set `STATS_ORIGIN` in `src/analytics/origin.ts` to `''` and
-point the `<noscript>` image in `index.html` back at `/api/collect`.
+Hosting: the Netlify project `kevinbell-dev` deploys `main` from GitHub
+automatically, and the statistics run at its own address,
+https://kevinbell-dev.netlify.app. `public/_redirects` forwards the old
+website's addresses to https://bell-kevin.github.io/, and `/stats/` on them to
+the dashboard. Each rule there names its host, so the counter and the dashboard
+are never forwarded, and nothing in the statistics needs kevinbell.dev.
 
-https://bell-kevin.github.io/ sends its visits to the same Netlify project, from
-its home page only. Its repository, `bell-kevin.github.io`, has a plain
+https://bell-kevin.github.io/ sends its visits to that address, from its home
+page only. Its repository, `bell-kevin.github.io`, has a plain
 JavaScript copy of `src/analytics/tracker.ts` named `visits.js`; keep the two in
 step. The collector accepts visits only from the sites in `REMOTE_HOSTS` in
 `src/analytics/origin.ts`.
 
 The dashboard has the same Auto, Light, and Dark theme control as the main
 page; Auto follows the operating system. Browsers remember the choice per site,
-so while the dashboard runs on the Netlify project, a choice made on
-kevinbell.dev doesn't carry over: pick it once on the dashboard.
+so a choice made on the main website doesn't carry over: pick it once on the
+dashboard.
 
 ### Enabling sign-in
 
 1. Create a GitHub OAuth app at https://github.com/settings/applications/new
-   with the homepage URL `https://kevinbell.dev` and the authorization
-   callback URL `https://kevinbell.dev/api/auth/callback`.
+   with the homepage URL `https://bell-kevin.github.io/` and the authorization
+   callback URL `https://kevinbell-dev.netlify.app/api/auth/callback`.
 2. Generate a client secret for it.
 3. In the Netlify project that runs the functions, under Environment
    variables, add `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` (mark the
    secret as secret), then redeploy. The OAuth app needs a redirect URI for
-   each address the dashboard is used from, such as
-   `https://kevinbell-dev.netlify.app/api/auth/callback`.
+   each address the dashboard is used from.
 
 Sign-in asks GitHub for nothing but the public profile. Sessions last 14 days;
 generating a new client secret and updating it in Netlify signs every session
@@ -178,7 +176,7 @@ redeploy:
 - `VISIT_ALERT_FROM` (optional): the sender. Without it, mail comes from
   Resend's shared `onboarding@resend.dev`, which can only send to the email
   address of your Resend account. To send to any address, verify a domain in
-  Resend and use a sender on it, such as `stats@kevinbell.dev`.
+  Resend and use a sender on it.
 - `VISIT_ALERT_TIME_ZONE` (optional): the time zone for times in the email,
   `America/Denver` by default.
 - `VISIT_ALERT_QUIET_MINUTES` (optional): how long a visit must be quiet

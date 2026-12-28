@@ -1,13 +1,11 @@
-// kevinbell.dev is published from Bolt, which uploads static files only, so
-// the Netlify Functions behind the statistics run on a separate Netlify
-// project. Pages on kevinbell.dev report visits there, and that project's
-// /stats/ page is the dashboard.
+// The statistics run at this Netlify project's own address: the Netlify
+// Functions that record visits, and the dashboard at /stats/.
 //
 // The main website is https://bell-kevin.github.io/, whose repository has a
-// plain JavaScript copy of the tracker (visits.js). It reports there too.
+// plain JavaScript copy of the tracker (visits.js). It reports here.
 //
-// Once kevinbell.dev is served by that project, set STATS_ORIGIN to '' and
-// point the <noscript> image in index.html back at /api/collect.
+// kevinbell.dev forwards to the main website (see public/_redirects). It stays
+// in REMOTE_HOSTS for copies of the old page that are still open or saved.
 export const STATS_ORIGIN = 'https://kevinbell-dev.netlify.app';
 
 /** Hosts whose pages report to STATS_ORIGIN instead of to themselves, the main website first. */

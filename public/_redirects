@@ -1,0 +1,18 @@
+# kevinbell.dev sends visitors to the main website, https://bell-kevin.github.io/.
+#
+# Every rule names its host on purpose. The visit counter, the dashboard and its
+# sign-in run at kevinbell-dev.netlify.app under /api/ and /stats/, and have to
+# keep answering there. A rule for /* without a host would forward them too.
+#
+# The "!" makes a rule win over the files in this project.
+
+# The dashboard's address.
+https://kevinbell.dev/stats/*         https://kevinbell-dev.netlify.app/stats/:splat  302!
+https://www.kevinbell.dev/stats/*     https://kevinbell-dev.netlify.app/stats/:splat  302!
+
+# Everything else, whatever the path, opens the main website's home page.
+https://kevinbell.dev/*               https://bell-kevin.github.io/                   301!
+https://www.kevinbell.dev/*           https://bell-kevin.github.io/                   301!
+
+# The same old page at the Netlify project's own address: the home page only.
+https://kevinbell-dev.netlify.app/    https://bell-kevin.github.io/                   301!

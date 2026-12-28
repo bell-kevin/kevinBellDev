@@ -36,6 +36,8 @@ const TRAFFIC_FILTERS = [
 ] as const;
 type TrafficFilter = typeof TRAFFIC_FILTERS[number]['id'];
 
+const MAIN_SITE = `https://${REMOTE_HOSTS[0]}/`;
+
 function initialRange() {
   const id = new URLSearchParams(location.search).get('range');
   return RANGES.find((range) => range.id === id) ?? RANGES[2];
@@ -97,7 +99,7 @@ function SignIn({ error }: { error: string | null }) {
         <p>Visitor statistics for bell-kevin.github.io and kevinbell.dev are private. Sign in with the GitHub account that owns the site.</p>
         {error && <p className="notice" role="alert">{SIGN_IN_ERRORS[error] ?? 'Sign-in failed. Please try again.'}</p>}
         <a className="button button-primary" href="/api/auth/login"><Github size={18} aria-hidden="true" /> Sign in with GitHub</a>
-        <a className="back-link" href="/"><ArrowLeft size={15} aria-hidden="true" /> Back to kevinbell.dev</a>
+        <a className="back-link" href={MAIN_SITE}><ArrowLeft size={15} aria-hidden="true" /> Back to {REMOTE_HOSTS[0]}</a>
       </div>
     </main>
   );
@@ -155,7 +157,7 @@ function Dashboard({ data, demo, range, refreshing, onRange, onRefresh }: {
     <>
       <header className="stats-header">
         <div className="stats-container header-row">
-          <a className="site-name" href="/">Kevin Bell</a>
+          <a className="site-name" href={MAIN_SITE}>Kevin Bell</a>
           <span className="header-title">Site statistics</span>
           <ThemeControl />
           <span className="viewer">@{data.viewer.login}</span>
@@ -246,7 +248,7 @@ function Dashboard({ data, demo, range, refreshing, onRange, onRefresh }: {
           {STATS_ORIGIN && location.origin === STATS_ORIGIN && (
             <>
               {' '}To stop counting this browser on {REMOTE_HOSTS[0]} too,{' '}
-              <a className="text-button" href={`https://${REMOTE_HOSTS[0]}/?stats-owner=1`}>open {REMOTE_HOSTS[0]} from this link</a> once.
+              <a className="text-button" href={`${MAIN_SITE}?stats-owner=1`}>open {REMOTE_HOSTS[0]} from this link</a> once.
             </>
           )}
         </p>
